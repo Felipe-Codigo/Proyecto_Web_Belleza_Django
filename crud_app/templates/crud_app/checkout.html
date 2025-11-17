@@ -1,0 +1,280 @@
+{% extends 'crud_app/base.html' %}
+{% load custom_filters %}
+{% block contenido %}
+<style>
+  /* Estilos específicos para métodos de pago - Asegurar visibilidad */
+  .payment-card {
+    border: 2px solid #dee2e6 !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    text-align: center !important;
+    background: #f8f9fa !important;
+    transition: all 0.3s ease !important;
+    min-height: 100px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .payment-card:hover {
+    border-color: #ff4d8d !important;
+    box-shadow: 0 4px 12px rgba(255, 77, 141, 0.2) !important;
+    transform: translateY(-2px) !important;
+  }
+
+  .payment-option input[type="radio"]:checked + .payment-card {
+    border-color: #ff4d8d !important;
+    background: rgba(255, 77, 141, 0.05) !important;
+    box-shadow: 0 4px 16px rgba(255, 77, 141, 0.25) !important;
+  }
+
+  .bank-placeholder {
+    padding: 15px 20px !important;
+    border-radius: 8px !important;
+    min-height: 60px !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: bold !important;
+  }
+
+  /* Textos NEGROS en modo claro */
+  .bank-placeholder span {
+    color: #000000 !important;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  }
+
+  .payment-card .small.text-muted {
+    color: #6c757d !important;
+  }
+
+  /* Modo oscuro */
+  [data-bs-theme="dark"] .payment-card {
+    background: #2b3035 !important;
+    border-color: #495057 !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  [data-bs-theme="dark"] .payment-card:hover {
+    border-color: #ff6fa6 !important;
+    box-shadow: 0 4px 12px rgba(255, 77, 141, 0.3) !important;
+  }
+
+  [data-bs-theme="dark"] .payment-option input[type="radio"]:checked + .payment-card {
+    background: rgba(255, 111, 166, 0.15) !important;
+    border-color: #ff6fa6 !important;
+  }
+
+  /* Textos BLANCOS en modo oscuro */
+  [data-bs-theme="dark"] .bank-placeholder span {
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  [data-bs-theme="dark"] .payment-card .small.text-muted {
+    color: #adb5bd !important;
+  }
+</style>
+<div class="container mt-4">
+  <h2>Finalizar Compra</h2>
+  <form method="post">
+    {% csrf_token %}
+    
+    <div class="row">
+      <div class="col-md-7">
+        <h4 class="mb-3">Dirección de envío:</h4>
+        <div class="mb-3">
+          {{ form.as_p }}
+        </div>
+
+        <h4 class="mb-3 mt-4">Métodos de Pago</h4>
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title mb-3">Selecciona tu método de pago:</h5>
+            
+            <!-- Tarjetas de Crédito/Débito -->
+            <div class="mb-4">
+              <h6 class="text-muted mb-3">Tarjetas de Crédito/Débito</h6>
+              <div class="row g-3">
+                <div class="col-6 col-md-3">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="visa">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #1A1F71;">
+                        <span style="color: white; font-weight: bold; font-size: 20px;">VISA</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="mastercard">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: linear-gradient(to right, #EB001B, #F79E1B);">
+                        <span style="color: white; font-weight: bold; font-size: 16px;">Mastercard</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- PSE y Transferencias -->
+            <div class="mb-4">
+              <h6 class="text-muted mb-3">Transferencias y PSE</h6>
+              <div class="row g-3">
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="pse">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #00447C;">
+                        <span style="color: white; font-weight: bold; font-size: 24px;">PSE</span>
+                      </div>
+                      <div class="small mt-2 text-muted">Pago Seguro en Línea</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bancos Colombianos -->
+            <div class="mb-4">
+              <h6 class="text-muted mb-3">Bancos</h6>
+              <div class="row g-3">
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="bancolombia">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #FDDA24;">
+                        <span style="color: #005BAA; font-weight: bold; font-size: 16px;">Bancolombia</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="davivienda">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #ED1C24;">
+                        <span style="color: white; font-weight: bold; font-size: 16px;">Davivienda</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="bbva">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #004481;">
+                        <span style="color: white; font-weight: bold; font-size: 20px;">BBVA</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="bancodebogota">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #003D7A;">
+                        <span style="color: white; font-weight: bold; font-size: 14px;">Banco de Bogotá</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="avvillas">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #E30613;">
+                        <span style="color: white; font-weight: bold; font-size: 16px;">AV Villas</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Billeteras Digitales -->
+            <div class="mb-3">
+              <h6 class="text-muted mb-3">Billeteras Digitales</h6>
+              <div class="row g-3">
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="nequi">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: linear-gradient(135deg, #6B1E6C, #C02479);">
+                        <span style="color: white; font-weight: bold; font-size: 22px;">Nequi</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="daviplata">
+                    <div class="payment-card">
+                      <div class="bank-placeholder" style="background: #ED1C24;">
+                        <span style="color: white; font-weight: bold; font-size: 18px;">DaviPlata</span>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <div class="col-6 col-md-4">
+                  <label class="payment-option">
+                    <input type="radio" name="metodo_pago" value="efectivo">
+                    <div class="payment-card">
+                      <i class="bi bi-cash-stack" style="font-size: 45px; color: #28a745;"></i>
+                      <div class="small mt-2 text-muted">Pago Contraentrega</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-5">
+        <h4 class="mb-3">Resumen del carrito</h4>
+        <div class="card">
+          <div class="card-body">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Cantidad</th>
+                  <th>Precio Unitario</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in productos %}
+                <tr>
+                  <td>{{ item.producto.nombre }}</td>
+                  <td>{{ item.cantidad }}</td>
+                  <td>{{ item.producto.precio|formato_precio_cop }}</td>
+                  <td>{{ item.subtotal|formato_precio_cop }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+            <hr>
+            <h4 class="text-end">Total: {{ total|formato_precio_cop }}</h4>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2 mt-3">
+          <button type="submit" class="btn btn-success btn-lg">
+            <i class="bi bi-check-circle"></i> Confirmar compra
+          </button>
+          <a href="{% url 'ver_carrito' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Volver al carrito
+          </a>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+{% endblock %}

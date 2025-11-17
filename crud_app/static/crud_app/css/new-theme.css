@@ -1,0 +1,159 @@
+/* Theme variables */
+:root {
+    /* Light theme variables */
+    --light-bg: #ffffff;
+    --light-text: #212529;
+    --light-card: #ffffff;
+    --light-border: #dee2e6;
+    --light-hover: #f8f9fa;
+    --light-muted: #6c757d;
+    --light-input: #ffffff;
+    --light-shadow: rgba(0, 0, 0, 0.1);
+    --light-hero: #fef6f9;
+    
+    /* Dark theme variables */
+    --dark-bg: #121212;
+    --dark-text: #e1e1e1;
+    --dark-card: #1e1e1e;
+    --dark-border: #2d2d2d;
+    --dark-hover: #2d2d2d;
+    --dark-muted: #a1a1a1;
+    --dark-input: #2d2d2d;
+    --dark-shadow: rgba(0, 0, 0, 0.3);
+    --dark-hero: #1a1a1a;
+}
+
+/* Light theme styles */
+[data-bs-theme="light"] {
+    --bg-color: var(--light-bg);
+    --text-color: var(--light-text);
+    --card-bg: var(--light-card);
+    --border-color: var(--light-border);
+    --hover-color: var(--light-hover);
+    --muted-color: var(--light-muted);
+    --input-bg: var(--light-input);
+    --shadow: var(--light-shadow);
+    --hero-bg: var(--light-hero);
+}
+
+/* Dark theme styles */
+[data-bs-theme="dark"] {
+    --bg-color: var(--dark-bg);
+    --text-color: var(--dark-text);
+    --card-bg: var(--dark-card);
+    --border-color: var(--dark-border);
+    --hover-color: var(--dark-hover);
+    --muted-color: var(--dark-muted);
+    --input-bg: var(--dark-input);
+    --shadow: var(--dark-shadow);
+    --hero-bg: var(--dark-hero);
+}
+
+/* Global styles */
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+/* Hero section */
+.hero {
+    background-color: var(--hero-bg) !important;
+    color: var(--text-color) !important;
+}
+
+.hero h1 {
+    color: var(--text-color) !important;
+}
+
+.hero .lead {
+    color: var(--muted-color) !important;
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    box-shadow: 0 2px 4px var(--shadow);
+}
+
+.card-body {
+    background-color: var(--card-bg) !important;
+}
+
+.card-title, .card-text {
+    color: var(--text-color) !important;
+}
+
+.product-category {
+    background-color: var(--hover-color);
+    color: var(--muted-color);
+}
+
+/* Text colors */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color) !important;
+}
+
+.text-muted {
+    color: var(--muted-color) !important;
+}
+
+/* Forms */
+.form-control {
+    background-color: var(--input-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-color) !important;
+}
+
+.form-control:focus {
+    background-color: var(--input-bg) !important;
+    border-color: var(--brand-color) !important;
+    color: var(--text-color) !important;
+}
+
+.form-control::placeholder {
+    color: var(--muted-color) !important;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--bg-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.nav-link {
+    color: var(--text-color) !important;
+}
+
+.nav-link:hover {
+    color: var(--brand-color) !important;
+}
+
+/* Dropdown menus */
+.dropdown-menu {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+.dropdown-item {
+    color: var(--text-color) !important;
+}
+
+.dropdown-item:hover {
+    background-color: var(--hover-color) !important;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--bg-color) !important;
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--muted-color) !important;
+}
+
+/* Transitions */
+*, *::before, *::after {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease !important;
+}

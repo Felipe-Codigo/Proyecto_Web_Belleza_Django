@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+{% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GlamStudio Beauty{% endblock %}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* FORZAR tema Bootstrap - esto debe ir ANTES del site.css */
+    /* Variables personalizadas que se adaptan al tema */
+    :root {
+      --link-color: #ff4d8d;
+      --link-hover: #ff6fa6;
+    }
+
+    [data-bs-theme="dark"] {
+      --link-color: #ff6fa6;
+      --link-hover: #ff8db8;
+    }
+
+    /* Estilos base - Forzar colores de Bootstrap en TODO */
+    html {
+      min-height: 100%;
+      background-color: var(--bs-body-bg) !important;
+      color: var(--bs-body-color) !important;
+      background-image: none !important;
+      background: var(--bs-body-bg) !important;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bs-body-bg) !important;
+      color: var(--bs-body-color) !important;
+      background-image: none !important;
+      background: var(--bs-body-bg) !important;
+      font-family: 'Poppins', sans-serif !important;
+    }
+
+    /* Eliminar TODOS los fondos fijos */
+    .container, .container-fluid,
+    main, section, article, div,
+    .content-wrapper, .page-content,
+    .hero, .product-card, .card,
+    .navbar, .footer {
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    /* Cards deben usar el color de Bootstrap */
+    .card, .product-card {
+      background-color: var(--bs-card-bg) !important;
+      border-color: var(--bs-border-color) !important;
+    }
+
+    /* Navbar debe ser transparente o usar color de Bootstrap */
+    .navbar {
+      background-color: var(--bs-body-bg) !important;
+      border-bottom: 1px solid var(--bs-border-color) !important;
+    }
+
+    /* Hero section adaptable */
+    .hero {
+      background: linear-gradient(135deg, #ffe5f0 0%, #fff0f6 100%) !important;
+      border: 1px solid var(--bs-border-color) !important;
+    }
+
+    [data-bs-theme="dark"] .hero {
+      background: linear-gradient(135deg, #3a2f35 0%, #2d2530 100%) !important;
+    }
+
+    /* Footer adaptable */
+    .footer {
+      background-color: transparent !important;
+      border-top: 1px solid var(--bs-border-color) !important;
+    }
+  </style>
+  <link rel="stylesheet" href="{% static 'crud_app/css/site.css' %}?v=2024111501">
+  <style>
+    /* ==========================================
+       ESTILOS FINALES - Sobrescribir site.css
+       ========================================== */
+    
+    /* CRÍTICO: Eliminar TODOS los fondos del site.css */
+    html, body {
+      background: var(--bs-body-bg) !important;
+      background-color: var(--bs-body-bg) !important;
+      background-image: none !important;
+      color: var(--bs-body-color) !important;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffe5f0 0%, #fff0f6 100%) !important;
+      background-image: linear-gradient(135deg, #ffe5f0 0%, #fff0f6 100%) !important;
+    }
+
+    [data-bs-theme="dark"] .hero {
+      background: linear-gradient(135deg, #3a2f35 0%, #2d2530 100%) !important;
+      background-image: linear-gradient(135deg, #3a2f35 0%, #2d2530 100%) !important;
+    }
+
+    .navbar {
+      background: var(--bs-body-bg) !important;
+      background-color: var(--bs-body-bg) !important;
+      background-image: none !important;
+    }
+
+    .footer {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
+    }
+
+    .card, .product-card {
+      background: var(--bs-card-bg) !important;
+      background-color: var(--bs-card-bg) !important;
+      background-image: none !important;
+    }
+
+    .card-img-wrapper {
+      background-color: var(--bs-secondary-bg) !important;
+    }
+
+    /* Mejorar contraste de texto en modo oscuro */
+    [data-bs-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    [data-bs-theme="dark"] body {
+      color: #f8f9fa !important;
+    }
+
+    [data-bs-theme="dark"] h1,
+    [data-bs-theme="dark"] h2,
+    [data-bs-theme="dark"] h3,
+    [data-bs-theme="dark"] h4,
+    [data-bs-theme="dark"] h5,
+    [data-bs-theme="dark"] h6 {
+      color: #ffffff !important;
+      font-weight: 600;
+    }
+
+    [data-bs-theme="dark"] .nav-link {
+      color: #f8f9fa !important;
+    }
+
+    [data-bs-theme="dark"] .card-title {
+      color: #ffffff !important;
+    }
+
+    [data-bs-theme="dark"] .card-text,
+    [data-bs-theme="dark"] p {
+      color: #e9ecef !important;
+    }
+
+    [data-bs-theme="dark"] .text-muted {
+      color: #dee2e6 !important;
+      opacity: 0.9;
+    }
+
+    [data-bs-theme="dark"] .product-category {
+      color: var(--link-color) !important;
+      font-weight: 600;
+    }
+
+    [data-bs-theme="dark"] .price-tag {
+      color: #ffb3d1 !important;
+      font-weight: 700;
+    }
+
+    [data-bs-theme="dark"] .hero h1 {
+      color: #ffffff !important;
+    }
+
+    [data-bs-theme="dark"] .hero .lead {
+      color: #f8f9fa !important;
+    }
+
+    [data-bs-theme="dark"] label,
+    [data-bs-theme="dark"] td,
+    [data-bs-theme="dark"] th {
+      color: #f8f9fa !important;
+    }
+
+    [data-bs-theme="dark"] pre {
+      color: #f8f9fa !important;
+      background-color: #2d3238 !important;
+      border-color: #495057 !important;
+    }
+
+    [data-bs-theme="dark"] strong,
+    [data-bs-theme="dark"] b {
+      color: #ffffff !important;
+    }
+
+    /* Asegurar que pre sea legible en modo claro también */
+    pre {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Transiciones suaves */
+    * {
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* Navbar */
+    .navbar {
+      backdrop-filter: blur(10px);
+      z-index: 1040 !important;
+      position: relative !important;
+    }
+
+    .navbar-brand {
+      color: var(--link-color) !important;
+      font-weight: 600;
+    }
+
+    .nav-link {
+      font-weight: 500;
+    }
+
+    .nav-link:hover {
+      color: var(--link-color) !important;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 2px solid var(--bs-border-color);
+      padding: 2.5rem 0;
+      margin-top: 4rem;
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    /* Tarjetas y contenido */
+    .card {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    [data-bs-theme="dark"] .card {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    [data-bs-theme="dark"] .card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    /* Menús desplegables */
+    .dropdown-menu {
+      background-color: var(--bs-body-bg) !important;
+      border: 1px solid var(--bs-border-color) !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+      padding: 0.5rem 0 !important;
+      z-index: 1060 !important;
+      position: absolute !important;
+    }
+
+    .dropdown {
+      position: relative !important;
+      z-index: 1055 !important;
+    }
+
+    .nav-item.dropdown {
+      z-index: 1055 !important;
+    }
+
+    .dropdown-item {
+      color: var(--bs-body-color) !important;
+      padding: 0.5rem 1rem !important;
+    }
+
+    .dropdown-item:hover {
+      background-color: rgba(255, 77, 141, 0.1) !important;
+      color: var(--link-color) !important;
+    }
+
+    .dropdown-item:active {
+      background-color: rgba(255, 77, 141, 0.2) !important;
+      color: var(--link-color) !important;
+    }
+
+    /* Modo oscuro para dropdowns */
+    [data-bs-theme="dark"] .dropdown-menu {
+      background-color: #2b3035 !important;
+      border-color: #495057 !important;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+    }
+
+    [data-bs-theme="dark"] .dropdown-item:hover {
+      background-color: rgba(255, 111, 166, 0.15) !important;
+    }
+
+    /* Estilos para Tips de Belleza */
+    .dropdown-item i {
+      margin-right: 0.5rem;
+      color: var(--link-color);
+      transition: transform 0.2s ease;
+    }
+
+    .dropdown-item:hover i {
+      transform: scale(1.1);
+    }
+
+    /* Botones personalizados */
+    .btn-outline-primary {
+      color: var(--link-color);
+      border-color: var(--link-color);
+    }
+
+    .btn-outline-primary:hover {
+      background-color: var(--link-color);
+      border-color: var(--link-color);
+      color: #fff;
+    }
+
+    /* Formularios */
+    .form-control:focus {
+      border-color: var(--link-color);
+      box-shadow: 0 0 0 0.25rem rgba(255, 77, 141, 0.25);
+    }
+
+    [data-bs-theme="dark"] .form-control:focus {
+      box-shadow: 0 0 0 0.25rem rgba(255, 111, 166, 0.25);
+    }
+
+    /* Estilos de productos */
+    .price-tag {
+      color: var(--link-color);
+      font-weight: 600;
+      font-size: 1.25rem;
+    }
+
+    .product-category {
+      font-size: 0.875rem;
+      opacity: 0.7;
+    }
+
+    /* Badges */
+    .badge {
+      font-weight: 500;
+    }
+
+    /* Tablas */
+    .table {
+      --bs-table-hover-bg: rgba(0, 0, 0, 0.025);
+    }
+
+    [data-bs-theme="dark"] .table {
+      --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Links */
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* Botones con iconos */
+    .btn i {
+      margin-right: 0.25rem;
+    }
+
+    /* Alert boxes */
+    .alert-info {
+      --bs-alert-color: var(--link-color);
+      --bs-alert-border-color: var(--link-color);
+      background-color: rgba(255, 77, 141, 0.1);
+    }
+
+    [data-bs-theme="dark"] .alert-info {
+      background-color: rgba(255, 111, 166, 0.15);
+    }
+
+    /* List groups */
+    .list-group-item {
+      background-color: transparent;
+    }
+
+    /* Mejoras de contraste para modo oscuro */
+    [data-bs-theme="dark"] img {
+      opacity: 0.9;
+    }
+
+    [data-bs-theme="dark"] .text-muted {
+      opacity: 0.7;
+    }
+
+    /* Estilos para el contenido principal */
+    main {
+      flex: 1;
+      background-color: transparent !important;
+    }
+
+    /* Asegurar que el footer siempre esté al final */
+    .footer {
+      margin-top: auto;
+      background-color: transparent !important;
+    }
+
+    /* Forzar tema en todos los elementos de texto */
+    h1, h2, h3, h4, h5, h6, p, span, li, td, th, label {
+      color: inherit;
+    }
+
+    /* Asegurar que las cards respeten el tema */
+    .card {
+      background-color: var(--bs-card-bg) !important;
+      color: var(--bs-body-color) !important;
+    }
+
+    .card-body, .card-header, .card-footer {
+      background-color: transparent !important;
+      color: inherit !important;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'index' %}">
+        <img src="{% static 'crud_app/images/logo.svg' %}" alt="Logo" width="40" height="40" class="brand-logo">
+        <span class="ms-2">GlamStudio</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'lista_productos' %}">Catálogo</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categorías</a>
+            <ul class="dropdown-menu">
+              {% for categoria in categorias_menu %}
+                <li><a class="dropdown-item" href="{% url 'productos_por_categoria' categoria|lower %}">{{ categoria|title }}</a></li>
+              {% empty %}
+                <li><a class="dropdown-item disabled" href="#">No hay categorías disponibles</a></li>
+              {% endfor %}
+              {% if categorias_menu %}
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="{% url 'lista_productos' %}"><i class="bi bi-grid"></i> Ver Todo</a></li>
+              {% endif %}
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">Tips de Belleza</a>
+            <ul class="dropdown-menu dropdown-menu-end" style="min-width: 200px;">
+              <li><a class="dropdown-item d-flex align-items-center" href="/tips-belleza/maquillaje/"><i class="bi bi-brush me-2"></i> Maquillaje Básico</a></li>
+              <li><a class="dropdown-item d-flex align-items-center" href="/tips-belleza/skincare/"><i class="bi bi-stars me-2"></i> Cuidado de la Piel</a></li>
+              <li><a class="dropdown-item d-flex align-items-center" href="/tips-belleza/skincare-hombres/"><i class="bi bi-person me-2"></i> Cuidado para Hombres</a></li>
+              <li><a class="dropdown-item d-flex align-items-center" href="{% url 'tutoriales' %}"><i class="bi bi-camera me-2"></i> Tutoriales</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item d-flex align-items-center" href="{% url 'blog' %}"><i class="bi bi-calendar-check me-2"></i> Blog de Belleza</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'ofertas' %}">🔥 Ofertas</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          {% if user.is_staff %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              <i class="bi bi-gear-fill"></i> Administrador
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'lista_productos' %}"><i class="bi bi-list-ul me-2"></i> Gestionar Productos</a></li>
+              <li><a class="dropdown-item" href="{% url 'crear_producto' %}"><i class="bi bi-plus-circle me-2"></i> Crear Producto</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/admin/" target="_blank"><i class="bi bi-shield-lock me-2"></i> Panel Admin Django</a></li>
+            </ul>
+          </li>
+          {% endif %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'ver_carrito' %}">
+              <i class="bi bi-bag"></i>
+              {% if request.session.carrito %}
+                <span class="badge bg-primary rounded-pill">{{ request.session.carrito|length }}</span>
+              {% else %}
+                <span class="badge bg-secondary rounded-pill">0</span>
+              {% endif %}
+            </a>
+          </li>
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'orders' %}"><i class="bi bi-box-seam"></i> Mis órdenes</a>
+          </li>
+          {% endif %}
+          {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Cerrar sesión</a></li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Iniciar sesión</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Registrarse</a></li>
+          {% endif %}
+          <li class="nav-item">
+            <button class="btn nav-link" id="theme-toggle">
+              <i class="bi bi-sun-fill theme-icon-light"></i>
+              <i class="bi bi-moon-fill theme-icon-dark"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow-1">
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    function initializeTheme() {
+      const themeToggle = document.getElementById('theme-toggle');
+      const html = document.documentElement;
+      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+      
+      // Recuperar tema guardado o usar preferencia del sistema
+      const savedTheme = localStorage.getItem('theme');
+      const currentTheme = savedTheme || (prefersDarkScheme.matches ? 'dark' : 'light');
+      
+      // Aplicar tema inicial
+      html.setAttribute('data-bs-theme', currentTheme);
+      updateThemeIcon(currentTheme);
+
+      // Manejar clic en el botón
+      themeToggle.addEventListener('click', () => {
+        const newTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' 
+                        ? 'light' 
+                        : 'dark';
+        
+        document.documentElement.setAttribute('data-bs-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon(newTheme);
+      });
+    }
+
+    // Actualizar icono según el tema
+    function updateThemeIcon(theme) {
+      const lightIcon = document.querySelector('.theme-icon-light');
+      const darkIcon = document.querySelector('.theme-icon-dark');
+      
+      if (theme === 'dark') {
+        lightIcon.style.display = 'none';
+        darkIcon.style.display = 'inline-block';
+      } else {
+        lightIcon.style.display = 'inline-block';
+        darkIcon.style.display = 'none';
+      }
+    }
+
+    // Inicializar cuando el DOM esté listo
+    document.addEventListener('DOMContentLoaded', initializeTheme);
+  </script>
+  {% if messages %}
+    {% for message in messages %}
+    <script>
+    Swal.fire({
+      icon: '{% if message.tags == "success" %}success{% elif message.tags == "error" %}error{% elif message.tags == "warning" %}warning{% else %}info{% endif %}',
+      title: '{{ message|escapejs }}',
+      confirmButtonText: 'Aceptar'
+    });
+    </script>
+    {% endfor %}
+  {% endif %}
+</body>
+</html>
+

@@ -1,0 +1,239 @@
+/* Variables de tema claro (default) */
+:root {
+  --bs-body-color: #212529;
+  --bs-body-bg: #ffffff;
+  --nav-bg: #ffffff;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  --text-muted: #666666;
+  --border-color: #dee2e6;
+  --brand-color: #ff4d8d;
+  --heading-color: #1a1a1a;
+  --card-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  --hover-bg: #f8f9fa;
+  --dropdown-bg: #ffffff;
+  --hero-bg: #fef6f9;
+  --price-color: #2c7be5;
+  --category-bg: #e9ecef;
+}
+
+/* Variables de tema oscuro */
+[data-bs-theme="dark"] {
+  --bs-body-color: #e1e1e1;
+  --bs-body-bg: #121212;
+  --nav-bg: #1e1e1e;
+  --card-bg: #1e1e1e;
+  --input-bg: #2d2d2d;
+  --text-muted: #a1a1a1;
+  --border-color: #2d2d2d;
+  --brand-color: #ff6fa6;
+  --heading-color: #ffffff;
+  --card-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  --hover-bg: #2d2d2d;
+  --dropdown-bg: #1e1e1e;
+  --hero-bg: #1a1a1a;
+  --price-color: #5eb5ff;
+  --category-bg: #2d2d2d;
+}
+
+/* Estilos generales */
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--heading-color);
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+  color: var(--brand-color) !important;
+}
+
+.nav-link {
+  color: var(--bs-body-color) !important;
+}
+
+.nav-link:hover {
+  color: var(--brand-color) !important;
+}
+
+.dropdown-menu {
+  background-color: var(--dropdown-bg);
+  border-color: var(--border-color);
+}
+
+.dropdown-item {
+  color: var(--bs-body-color);
+}
+
+.dropdown-item:hover {
+  background-color: var(--hover-bg);
+  color: var(--brand-color);
+}
+
+/* Botón de tema */
+#theme-toggle {
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  font-size: 1.25rem;
+  color: var(--bs-body-color);
+}
+
+.theme-icon-light, .theme-icon-dark {
+  transition: display 0.3s ease;
+}
+
+/* Contenido principal */
+.hero {
+  background-color: var(--hero-bg);
+  border-radius: 1rem;
+  padding: 3rem 1rem;
+}
+
+.hero h1 {
+  color: var(--heading-color);
+}
+
+/* Cards y Productos */
+.card {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.card-title {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+.card-text, .text-muted {
+  color: var(--text-muted) !important;
+}
+
+.product-category {
+  background-color: var(--category-bg);
+  color: var(--text-muted);
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.price-tag {
+  color: var(--price-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Card imagen */
+.card-img-wrapper {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem;
+}
+
+.card-img-top {
+  object-fit: cover;
+  height: 200px;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+/* Formularios */
+.form-control {
+  background-color: var(--input-bg);
+  border-color: var(--border-color);
+  color: var(--bs-body-color);
+}
+
+.form-control:focus {
+  background-color: var(--input-bg);
+  border-color: var(--brand-color);
+  color: var(--bs-body-color);
+  box-shadow: 0 0 0 0.25rem rgba(255, 77, 141, 0.25);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+/* Botones */
+.btn-outline-primary {
+  border-color: var(--brand-color);
+  color: var(--brand-color);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--brand-color);
+  border-color: var(--brand-color);
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: var(--brand-color);
+  border-color: var(--brand-color);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-color);
+  border-color: var(--brand-color);
+  opacity: 0.9;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--nav-bg);
+  border-top: 1px solid var(--border-color);
+  padding: 2rem 0;
+  margin-top: 3rem;
+  color: var(--text-muted);
+}
+
+/* Badge */
+.badge.bg-primary {
+  background-color: var(--brand-color) !important;
+}
+
+/* Transiciones suaves */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, 
+              color 0.3s ease, 
+              border-color 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bs-body-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

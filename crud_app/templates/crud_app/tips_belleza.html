@@ -1,0 +1,327 @@
+{% extends 'crud_app/base.html' %}
+
+{% block title %}Tips de Belleza - {{ seccion }} - GlamStudio{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    {% if seccion == 'maquillaje' %}
+    <div class="row mb-4">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Maquillaje Básico</h1>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Pasos esenciales para un maquillaje perfecto</h2>
+                    <ol class="list-group list-group-numbered mb-4">
+                        <li class="list-group-item">
+                            <h5 class="mb-1">Preparación de la piel</h5>
+                            <p>Limpia, tonifica e hidrata tu piel antes de comenzar. Una buena base es esencial.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h5 class="mb-1">Primer o prebase</h5>
+                            <p>Aplica un primer para que el maquillaje dure más tiempo y los poros sean menos visibles.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h5 class="mb-1">Base de maquillaje</h5>
+                            <p>Aplica la base desde el centro hacia afuera, difuminando bien los bordes.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h5 class="mb-1">Corrector</h5>
+                            <p>Usa corrector para cubrir ojeras e imperfecciones.</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h5 class="mb-1">Polvos</h5>
+                            <p>Sella el maquillaje con polvos translúcidos para mayor duración.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% elif seccion == 'skincare' %}
+    <div class="row mb-4">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Cuidado de la Piel</h1>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Rutina diaria de skincare</h2>
+                    <div class="mb-4">
+                        <h3 class="h5">Rutina de Mañana</h3>
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">
+                                <h5 class="mb-1">1. Limpiador suave</h5>
+                                <p>Comienza el día con un limpiador gentle para despertar tu piel.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">2. Tónico</h5>
+                                <p>Equilibra el pH de tu piel y prepárala para los siguientes productos.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">3. Sérum de Vitamina C</h5>
+                                <p>Protege tu piel de los radicales libres y dale luminosidad.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">4. Hidratante</h5>
+                                <p>Mantén tu piel hidratada durante todo el día.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">5. Protector solar</h5>
+                                <p>Indispensable para proteger tu piel de los rayos UV.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="h5">Rutina de Noche</h3>
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">
+                                <h5 class="mb-1">1. Desmaquillante o aceite limpiador</h5>
+                                <p>Elimina el maquillaje y las impurezas del día con un limpiador a base de aceite.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">2. Limpiador facial</h5>
+                                <p>Segunda limpieza para asegurar que tu piel esté completamente limpia.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">3. Exfoliante (2-3 veces por semana)</h5>
+                                <p>Usa un exfoliante químico con AHA o BHA para renovar la piel.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">4. Tónico</h5>
+                                <p>Balancea el pH después de la limpieza profunda.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">5. Sérum de noche</h5>
+                                <p>Aplica un sérum reparador con retinol, ácido hialurónico o niacinamida.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">6. Contorno de ojos</h5>
+                                <p>Hidrata la delicada zona del contorno con pequeños toquecitos.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">7. Crema de noche</h5>
+                                <p>Usa una crema más nutritiva que ayude a la regeneración celular nocturna.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">8. Aceite facial (opcional)</h5>
+                                <p>Para pieles muy secas, sella la hidratación con unas gotas de aceite facial.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h4 class="h6 mb-2">Consejos adicionales:</h4>
+                        <ul class="mb-0">
+                            <li>Bebe al menos 8 vasos de agua al día</li>
+                            <li>Duerme 7-8 horas para permitir la regeneración celular</li>
+                            <li>Cambia tu funda de almohada semanalmente</li>
+                            <li>Evita dormir con maquillaje</li>
+                            <li>Usa productos según tu tipo de piel (grasa, seca, mixta, sensible)</li>
+                            <li>La constancia es clave: sigue tu rutina diariamente</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% elif seccion == 'skincare-hombres' %}
+    <div class="row mb-4">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Cuidado de la Piel para Hombres</h1>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Rutina diaria de cuidado masculino</h2>
+                    <div class="mb-4">
+                        <h3 class="h5">Rutina de Mañana</h3>
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">
+                                <h5 class="mb-1">1. Limpiador facial específico</h5>
+                                <p>Utiliza un limpiador diseñado para piel masculina, que tiende a ser más grasa. Limpia tu rostro con agua tibia para abrir los poros.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">2. Exfoliación (2-3 veces por semana)</h5>
+                                <p>Elimina células muertas y previene vellos encarnados con un exfoliante suave.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">3. Tónico sin alcohol</h5>
+                                <p>Equilibra el pH de tu piel después del afeitado y cierra los poros.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">4. Contorno de ojos</h5>
+                                <p>Previene ojeras y bolsas. Aplica con toquecitos suaves sin estirar la piel.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">5. Hidratante facial ligero</h5>
+                                <p>Elige una crema oil-free o gel que no deje residuos grasos.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">6. Protector solar SPF 30+</h5>
+                                <p>Esencial todos los días, incluso en días nublados. Previene el envejecimiento prematuro.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="h5">Rutina de Noche</h3>
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">
+                                <h5 class="mb-1">1. Doble limpieza</h5>
+                                <p>Primera limpieza para eliminar grasa y suciedad, segunda para limpiar profundamente.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">2. Sérum reparador</h5>
+                                <p>Utiliza un sérum con ácido hialurónico o niacinamida para reparación nocturna.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">3. Crema de noche</h5>
+                                <p>Más densa que la de día, ayuda a la regeneración celular mientras duermes.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">4. Bálsamo labial</h5>
+                                <p>Mantén tus labios hidratados, especialmente en climas secos.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mb-4">
+                        <h3 class="h5">Cuidados especiales para el afeitado</h3>
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">
+                                <h5 class="mb-1">Pre-afeitado</h5>
+                                <p>Aplica aceite pre-afeitado para suavizar el vello y proteger la piel.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">Durante el afeitado</h5>
+                                <p>Usa espuma o gel de calidad. Afeita en dirección del crecimiento del vello.</p>
+                            </li>
+                            <li class="list-group-item">
+                                <h5 class="mb-1">Post-afeitado</h5>
+                                <p>Aplica un aftershave sin alcohol para calmar e hidratar la piel.</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h4 class="h6 mb-2">Tips adicionales para hombres:</h4>
+                        <ul class="mb-0">
+                            <li>Bebe al menos 2 litros de agua al día</li>
+                            <li>Duerme 7-8 horas diarias para regeneración celular</li>
+                            <li>Limpia tus brochas de afeitar regularmente</li>
+                            <li>Cambia tu toalla facial cada 2-3 días</li>
+                            <li>Evita tocarte la cara con las manos sucias</li>
+                            <li>Usa productos específicos para tu tipo de piel (grasa, seca, mixta)</li>
+                            <li>No compartas tu máquina de afeitar</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% elif seccion == 'tutoriales' %}
+    <div class="row mb-4">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Tutoriales de Maquillaje</h1>
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Tutoriales Básicos</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.youtube.com/embed/8ajGCMkLiRs" title="Tutorial de Maquillaje Básico para Principiantes" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Maquillaje Natural para Principiantes</h5>
+                                    <p class="card-text">Aprende las bases del maquillaje natural paso a paso.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.youtube.com/embed/rEbdPBQ8qgI" title="Tutorial de Delineado de Ojos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Delineado de Ojos Perfecto</h5>
+                                    <p class="card-text">Técnicas para lograr un delineado impecable.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Tutoriales Avanzados</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.youtube.com/embed/4k4wxAOyGqw" title="Tutorial de Contorno y Strobing" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Contorno y Strobing Profesional</h5>
+                                    <p class="card-text">Técnicas avanzadas de contorno e iluminación.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="ratio ratio-16x9">
+                                    <iframe src="https://www.youtube.com/embed/f7p5JFVxqPU" title="Tutorial de Maquillaje de Noche" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Maquillaje Glamuroso de Noche</h5>
+                                    <p class="card-text">Crea un look impactante para ocasiones especiales.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% elif seccion == 'blog' %}
+    <div class="row mb-4">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Blog de Belleza</h1>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Últimos artículos</h2>
+                    <div class="list-group">
+                        <article class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h3 class="h5 mb-1">Tendencias de maquillaje 2025</h3>
+                                <small class="text-muted">Hace 2 días</small>
+                            </div>
+                            <p class="mb-1">Descubre las últimas tendencias en maquillaje para esta temporada.</p>
+                            <small class="text-muted">Por: María Gómez</small>
+                        </article>
+                        <article class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h3 class="h5 mb-1">Ingredientes a evitar en tu skincare</h3>
+                                <small class="text-muted">Hace 5 días</small>
+                            </div>
+                            <p class="mb-1">Guía completa de ingredientes que deberías evitar en tus productos.</p>
+                            <small class="text-muted">Por: Ana Martínez</small>
+                        </article>
+                        <article class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h3 class="h5 mb-1">Rutina de noche perfecta</h3>
+                                <small class="text-muted">Hace 1 semana</small>
+                            </div>
+                            <p class="mb-1">Pasos para una rutina nocturna que transformará tu piel.</p>
+                            <small class="text-muted">Por: Laura Sánchez</small>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

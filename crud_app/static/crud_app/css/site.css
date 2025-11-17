@@ -1,0 +1,414 @@
+/* Variables de color para tienda de maquillaje */
+:root {
+  --primary: #ff4d8d;
+  --primary-dark: #e63f78;
+  --secondary: #8c3b67;
+  --accent: #ffd6e5;
+}
+
+[data-bs-theme="dark"] {
+  --primary: #ff6fa6;
+  --primary-dark: #ff8db8;
+  --accent: #4a2c3d;
+}
+
+/* Estilos base - usar variables de Bootstrap */
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+/* Navbar personalizada */
+.navbar {
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+[data-bs-theme="dark"] .navbar {
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+}
+
+.brand-logo {
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 8px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.navbar-brand span {
+  font-weight: 600;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tarjetas de producto */
+.product-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+[data-bs-theme="dark"] .product-card:hover {
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.card-img-wrapper {
+  height: 200px;
+  overflow: hidden;
+  background-color: var(--bs-secondary-bg);
+}
+
+.card-img-top {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+.product-category {
+  font-size: 0.8rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.price-tag {
+  color: var(--primary-dark);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Botones */
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 500;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Hero section - adaptable al tema */
+.hero {
+  /* Fallback gradient if no image is provided inline */
+  background: linear-gradient(45deg, var(--accent), var(--bs-body-bg));
+  border-radius: 20px;
+  padding: 4rem 2rem;
+  margin-bottom: 3rem;
+  border: 1px solid var(--bs-border-color);
+  position: relative; /* needed for overlay */
+  overflow: hidden;
+  background-blend-mode: overlay;
+  z-index: 1 !important;
+}
+
+.hero h1 {
+  color: #2d2d2d;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: none;
+  font-weight: bold;
+}
+
+.hero .lead {
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  color: #5a5a5a;
+  text-shadow: none;
+}
+
+/* Overlay to ensure text is legible on top of background images */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 77, 141, 0.7), rgba(255, 111, 166, 0.6)); /* gradiente rosa fucsia vibrante */
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.hero > * {
+  position: relative; /* keep content above overlay */
+  z-index: 2;
+}
+
+/* Formulario de búsqueda */
+.form-control {
+  border: 2px solid var(--bs-border-color);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(255, 77, 141, 0.15);
+}
+
+[data-bs-theme="dark"] .form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(255, 111, 166, 0.25);
+}
+
+/* Footer */
+.footer {
+  padding: 2rem 0;
+  margin-top: 4rem;
+  border-top: 1px solid var(--bs-border-color);
+  text-align: center;
+}
+
+/* Badges */
+.badge {
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+/* Tarjetas de Ofertas */
+.offer-card {
+  border: 2px solid #dc3545 !important;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--bs-card-bg);
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(220, 53, 69, 0.2);
+}
+
+.ribbon {
+  position: absolute;
+  top: 15px;
+  left: -10px;
+  background: #dc3545;
+  color: white;
+  padding: 5px 20px;
+  font-weight: bold;
+  font-size: 1rem;
+  z-index: 10;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+.ribbon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  border-left: 10px solid #a71d2a;
+  border-bottom: 10px solid transparent;
+}
+
+.card-img-wrapper-offer {
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bs-secondary-bg);
+}
+
+.card-img-wrapper-offer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-img-wrapper-offer .placeholder-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.price-section .price-tag {
+  color: #dc3545;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Estilos para métodos de pago */
+.payment-option {
+  cursor: pointer;
+  display: block;
+}
+
+.payment-option input[type="radio"] {
+  display: none;
+}
+
+.payment-card {
+  border: 2px solid #dee2e6;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.payment-card img {
+  max-width: 100%;
+  max-height: 50px;
+  object-fit: contain;
+}
+
+.payment-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(255, 77, 141, 0.2);
+  transform: translateY(-2px);
+}
+
+.payment-option input[type="radio"]:checked + .payment-card {
+  border-color: var(--primary);
+  background: rgba(255, 77, 141, 0.05);
+  box-shadow: 0 4px 16px rgba(255, 77, 141, 0.25);
+}
+
+.bank-placeholder {
+  padding: 15px 20px;
+  border-radius: 8px;
+  min-height: 60px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Textos de métodos de pago */
+.payment-card .text-muted {
+  color: #6c757d !important;
+  font-size: 0.875rem;
+}
+
+/* Modo oscuro */
+[data-bs-theme="dark"] .payment-card {
+  background: #2b3035;
+  border-color: #495057;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+[data-bs-theme="dark"] .payment-card:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(255, 77, 141, 0.3);
+}
+
+[data-bs-theme="dark"] .payment-option input[type="radio"]:checked + .payment-card {
+  background: rgba(255, 111, 166, 0.15);
+  border-color: var(--primary);
+}
+
+[data-bs-theme="dark"] .payment-card .text-muted {
+  color: #adb5bd !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    padding: 2rem 1rem;
+  }
+  
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .card-img-wrapper {
+    height: 180px;
+  }
+  
+  .card-img-wrapper-offer {
+    min-height: 150px;
+  }
+}
+
+/* Enlaces de navegación */
+.nav-link {
+  font-weight: 500;
+  padding: 0.5rem 1rem !important;
+}
+
+.nav-link:hover {
+  color: var(--primary) !important;
+}
+
+/* Dropdown personalizado */
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  border-radius: 10px;
+}
+
+[data-bs-theme="dark"] .dropdown-menu {
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.dropdown-item:hover {
+  background-color: var(--bs-secondary-bg);
+  color: var(--primary);
+}

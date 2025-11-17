@@ -1,0 +1,80 @@
+{% extends 'crud_app/base.html' %}
+
+{% block title %}Blog de Belleza - GlamStudio{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4">Blog de Belleza</h1>
+            
+            <!-- Artículos Destacados -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <article class="blog-post">
+                        <h2 class="h3">Tendencias de Maquillaje 2025</h2>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-calendar3"></i> 8 Noviembre, 2025
+                            <span class="ms-3"><i class="bi bi-person"></i> Por María Gómez</span>
+                        </p>
+                        <p>Descubre las últimas tendencias en maquillaje que están revolucionando la industria de la belleza este año. Desde looks naturales hasta propuestas más atrevidas, te contamos todo lo que necesitas saber.</p>
+                        <a href="#" class="btn btn-outline-primary">Leer más</a>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Lista de Artículos -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5">Rutina de Skincare Nocturna</h3>
+                            <p class="text-muted small">
+                                <i class="bi bi-calendar3"></i> 7 Noviembre, 2025
+                            </p>
+                            <p class="card-text">Una guía completa para crear la rutina perfecta de cuidado nocturno para tu piel.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5">Cosméticos Naturales</h3>
+                            <p class="text-muted small">
+                                <i class="bi bi-calendar3"></i> 6 Noviembre, 2025
+                            </p>
+                            <p class="card-text">Los mejores productos naturales para incluir en tu rutina de belleza diaria.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5">Guía de Labiales</h3>
+                            <p class="text-muted small">
+                                <i class="bi bi-calendar3"></i> 5 Noviembre, 2025
+                            </p>
+                            <p class="card-text">Cómo elegir el tono perfecto de labial según tu tono de piel.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5">Maquillaje de Ojos</h3>
+                            <p class="text-muted small">
+                                <i class="bi bi-calendar3"></i> 4 Noviembre, 2025
+                            </p>
+                            <p class="card-text">Técnicas profesionales para un maquillaje de ojos impactante.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary">Leer más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

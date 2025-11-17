@@ -1,0 +1,22 @@
+<!-- crud_app/templates/crud_app/actualizar_producto.html-->
+ {% extends 'crud_app/base.html' %}
+
+    {% block contenido %}
+    <h2>Actualizar Producto</h2>
+    
+    {% if form.instance.imagen %}
+    <div class="mb-3">
+        <p><strong>Imagen actual:</strong></p>
+        <img src="{{ form.instance.imagen.url }}" alt="{{ form.instance.nombre }}" style="max-width: 200px; height: auto;" class="img-thumbnail">
+        <p class="text-muted small mt-2">Deja el campo vacío si no quieres cambiar la imagen</p>
+    </div>
+    {% endif %}
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Actualizar</button>
+        <a href="{% url 'lista_productos' %}" class="btn btn-secondary">Cancelar</a>
+    </form>
+    {% endblock %}  
+    

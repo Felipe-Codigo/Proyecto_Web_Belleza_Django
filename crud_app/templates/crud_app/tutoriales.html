@@ -1,0 +1,87 @@
+{% extends 'crud_app/base.html' %}
+
+{% block title %}Tutoriales de Maquillaje - GlamStudio{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="text-center mb-4">Tutoriales de Maquillaje</h1>
+            
+            <!-- Tutoriales Básicos -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Tutoriales Básicos</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-img-top bg-light text-center p-5">
+                                    <i class="bi bi-youtube text-danger" style="font-size: 4rem;"></i>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Maquillaje Natural para Principiantes</h5>
+                                    <p class="card-text">Aprende las bases del maquillaje natural paso a paso.</p>
+                                    <a href="https://youtu.be/4k_lcGeB61Q" target="_blank" class="btn btn-danger w-100">
+                                        <i class="bi bi-play-circle"></i> Ver en YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-img-top bg-light text-center p-5">
+                                    <i class="bi bi-youtube text-danger" style="font-size: 4rem;"></i>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Delineado de Ojos Perfecto</h5>
+                                    <p class="card-text">Técnicas para lograr un delineado impecable.</p>
+                                    <a href="https://www.youtube.com/shorts/ndMutkdnyVM?feature=share" target="_blank" class="btn btn-danger w-100">
+                                        <i class="bi bi-play-circle"></i> Ver en YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tutoriales Avanzados -->
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Tutoriales Avanzados</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-img-top bg-light text-center p-5">
+                                    <i class="bi bi-youtube text-danger" style="font-size: 4rem;"></i>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Contorno y Strobing Profesional</h5>
+                                    <p class="card-text">Técnicas avanzadas de contorno e iluminación.</p>
+                                    <a href="https://www.youtube.com/shorts/0asOjwhoFKE?feature=share" target="_blank" class="btn btn-danger w-100">
+                                        <i class="bi bi-play-circle"></i> Ver en YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-img-top bg-light text-center p-5">
+                                    <i class="bi bi-youtube text-danger" style="font-size: 4rem;"></i>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Maquillaje Glamuroso de Noche</h5>
+                                    <p class="card-text">Crea un look impactante para ocasiones especiales.</p>
+                                    <a href="https://www.youtube.com/shorts/g5jwwv3zvN4?feature=share" target="_blank" class="btn btn-danger w-100">
+                                        <i class="bi bi-play-circle"></i> Ver en YouTube
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

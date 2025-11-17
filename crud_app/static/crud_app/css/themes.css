@@ -1,0 +1,103 @@
+/* Estilos para modo claro */
+[data-bs-theme="light"] {
+    --bg-color: #ffffff;
+    --text-color: #212529;
+    --card-bg: #ffffff;
+    --border-color: #dee2e6;
+    --hover-color: #f8f9fa;
+    --shadow: rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para modo oscuro */
+[data-bs-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #e1e1e1;
+    --card-bg: #1e1e1e;
+    --border-color: #2d2d2d;
+    --hover-color: #2d2d2d;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Aplicar estilos globales */
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+}
+
+.navbar, .footer {
+    background-color: var(--bg-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.card {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+.hero {
+    background-color: var(--card-bg) !important;
+}
+
+.dropdown-menu {
+    background-color: var(--bg-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+.dropdown-item {
+    color: var(--text-color) !important;
+}
+
+.dropdown-item:hover {
+    background-color: var(--hover-color) !important;
+}
+
+/* Mantener contraste en modo oscuro */
+[data-bs-theme="dark"] .text-muted {
+    color: #a1a1a1 !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-primary {
+    color: #ff6fa6 !important;
+    border-color: #ff6fa6 !important;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+    background-color: #ff6fa6 !important;
+    border-color: #ff6fa6 !important;
+}
+
+/* Transiciones suaves */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ajustes adicionales para modo oscuro */
+[data-bs-theme="dark"] .hero {
+    background-color: #1a1a1a !important;
+}
+
+[data-bs-theme="dark"] .card-body {
+    background-color: #1e1e1e !important;
+}
+
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4,
+[data-bs-theme="dark"] h5,
+[data-bs-theme="dark"] h6 {
+    color: #ffffff !important;
+}
+
+/* Ajustes para formularios en modo oscuro */
+[data-bs-theme="dark"] .form-control {
+    background-color: #2d2d2d !important;
+    border-color: #404040 !important;
+    color: #e1e1e1 !important;
+}
+
+[data-bs-theme="dark"] .form-control:focus {
+    background-color: #2d2d2d !important;
+    border-color: #ff6fa6 !important;
+    box-shadow: 0 0 0 0.25rem rgba(255, 111, 166, 0.25) !important;
+}

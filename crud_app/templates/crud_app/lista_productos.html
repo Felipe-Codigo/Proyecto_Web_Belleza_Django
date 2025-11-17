@@ -1,0 +1,70 @@
+{% extends 'crud_app/base.html' %}
+{% load custom_filters %}
+
+{% block contenido %}
+    <h2>Lista de Productos</h2>
+    
+    {% if query %}
+    <div class="alert alert-info">
+        Resultados de búsqueda para: <strong>"{{ query }}"</strong>
+        <a href="{% url 'lista_productos' %}" class="btn btn-sm btn-outline-secondary ms-2">Ver todos</a>
+    </div>
+    {% endif %}
+    
+    {% if user.is_staff %}
+    <a href="{% url 'crear_producto' %}" class="btn btn-primary mb-3">Crear Nuevo Producto</a>
+    {% endif %}
+    <table class="table table-bordered ">
+        <thead>
+            <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Marca</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>
+                  <a href="{% url 'producto_detalle' producto.pk %}">
+                    {% if producto.imagen %}
+                      <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="width:80px; height:auto;">
+                    {% else %}
+                      <img src="https://via.placeholder.com/80x60?text=Sin+Imagen" alt="Sin imagen">
+                    {% endif %}
+                  </a>
+                </td>
+                <td>
+                  <a href="{% url 'producto_detalle' producto.pk %}">{{ producto.nombre }}</a>
+                </td>
+                <td>{{ producto.marca }}</td>
+                <td>{{ producto.precio|formato_precio_cop }}</td>
+                <td>{{ producto.stock }}</td>
+        <td>
+          {% if user.is_staff %}
+          <a href="{% url 'actualizar_producto' producto.pk %}" class="btn btn-warning btn-sm" title="Editar">
+            <i class="bi bi-pencil-fill"></i>
+          </a>
+          <a href="{% url 'eliminar_producto' producto.pk %}" class="btn btn-danger btn-sm" title="Eliminar">
+            <i class="bi bi-trash-fill"></i>
+          </a>
+          {% endif %}
+          <a href="{% url 'producto_detalle' producto.pk %}" class="btn btn-info btn-sm" title="Ver">
+            <i class="bi bi-eye-fill"></i>
+          </a>
+          <a href="{% url 'agregar_al_carrito' producto.pk %}" class="btn btn-success btn-sm ms-1" title="Añadir al carrito">
+            <i class="bi bi-cart-plus-fill"></i>
+          </a>
+        </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No hay productos disponibles.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

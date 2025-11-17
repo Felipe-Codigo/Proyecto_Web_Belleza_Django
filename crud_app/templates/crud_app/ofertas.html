@@ -1,0 +1,70 @@
+{% extends 'crud_app/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block contenido %}
+<div class="container mt-4">
+  <div class="text-center mb-5">
+    <h1 class="display-5 mb-3">🔥 Ofertas Especiales</h1>
+    <p class="lead text-muted">Aprovecha estos descuentos por tiempo limitado</p>
+  </div>
+
+  <div class="row">
+    {% if productos %}
+    {% for producto in productos %}
+    <div class="col-md-6 mb-4">
+      <div class="card offer-card h-100 border-danger">
+        <div class="ribbon">-{{ forloop.counter0|add:2 }}0%</div>
+        <div class="row g-0">
+          <div class="col-md-5">
+            <div class="card-img-wrapper-offer">
+              {% if producto.imagen %}
+                <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}">
+              {% else %}
+                <div class="placeholder-image">
+                  <i class="bi bi-box-seam" style="font-size: 4rem; color: var(--bs-secondary-color);"></i>
+                  <p class="text-muted small mt-2">{{ producto.nombre }}</p>
+                </div>
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="card-body">
+              <span class="badge bg-danger mb-2">OFERTA</span>
+              <h5 class="card-title">{{ producto.nombre }}</h5>
+              <p class="card-text small text-muted">{{ producto.descripcion|truncatewords:15 }}</p>
+              <div class="price-section">
+                <p class="old-price mb-1">{{ producto.precio|floatformat:0|add:"20000"|formato_precio_cop }}</p>
+                <p class="price-tag mb-2">{{ producto.precio|formato_precio_cop }}</p>
+                <p class="text-success small mb-3"><i class="bi bi-check-circle-fill"></i> Ahorras {{ "20000"|formato_precio_cop }}</p>
+              </div>
+              <a href="{% url 'producto_detalle' producto.pk %}" class="btn btn-outline-danger btn-sm mb-2 w-100">Ver Detalles</a>
+              <a href="{% url 'agregar_al_carrito' producto.pk %}" class="btn btn-danger btn-sm w-100">
+                <i class="bi bi-bag-plus"></i> Añadir al Carrito
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="col-12">
+      <div class="alert alert-info text-center">
+        <i class="bi bi-info-circle"></i>
+        <p class="mb-0">No hay ofertas disponibles en este momento. Agrega productos desde el panel de administración.</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="alert alert-info mt-4">
+    <h5><i class="bi bi-clock-history"></i> Oferta por tiempo limitado</h5>
+    <p class="mb-0">Estas ofertas especiales están disponibles hasta agotar existencias. ¡No te las pierdas!</p>
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="{% url 'lista_productos' %}" class="btn btn-primary btn-lg">Ver Catálogo Completo</a>
+  </div>
+</div>
+{% endblock %}
